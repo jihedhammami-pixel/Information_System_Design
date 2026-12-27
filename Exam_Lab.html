@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UML Lab: Class and Sequence Diagrams</title>
+<style>
+:root{--ink:#1d1640;--muted:#5b5680;--line:#e4e0f5;--teal:#0f766e;--orange:#ea580c;--violet:#6d28d9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,#f5f3ff 0%,#ecfeff 55%,#fff7ed 100%);background-attachment:fixed;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
+header.top{background:#fff;border-radius:24px;padding:26px 28px;border:1px solid var(--line);box-shadow:0 14px 34px -22px rgba(76,29,149,.4)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+h1{margin:4px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15}
+h1 span{background:linear-gradient(90deg,#db2777,#7c3aed,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.pill{background:#f5f3ff;border:1px solid #ddd6fe;color:var(--violet);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:600}
+nav.jump{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 6px;margin:16px 0 6px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;border:1px solid var(--line)}
+nav.jump a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:7px 14px;border-radius:999px}
+nav.jump a:hover{background:var(--ink);color:#fff}
+.part{margin:34px 0 10px;display:flex;align-items:center;gap:12px}
+.part h2{margin:0;font-size:24px}
+.part .tag{background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700}
+section.ex{background:#fff;border-radius:24px;padding:24px 28px;border:1px solid var(--line);margin:18px 0;box-shadow:0 14px 34px -24px rgba(15,118,110,.45);scroll-margin-top:80px}
+.ex-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.num{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777)}
+.theme{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.t-weather{background:#e0f2fe;color:#0369a1}.t-game{background:#fce7f3;color:#be185d}
+.ex h3{margin:0;font-size:23px}
+.ex h4{margin:20px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.scenario{background:#f8fafc;border-left:5px solid #a78bfa;border-radius:12px;padding:14px 18px;font-size:16.5px}
+.scenario p{margin:0 0 8px}.scenario p:last-child{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+ul.check{list-style:none;margin:0;padding:0}
+ul.check li{margin:6px 0}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+ul.check input{width:18px;height:18px;margin-top:3px;accent-color:var(--teal);flex:none}
+.progress{font-size:13.5px;color:var(--muted);margin-top:6px}
+.progress b{color:var(--teal)}
+.rules{margin:0;padding-left:20px;font-size:15.5px}
+details.hint{margin-top:12px;background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px}
+details.hint summary{cursor:pointer;font-weight:700;color:var(--orange)}
+details.hint p,details.hint li{font-size:15px}
+.sol-btn{appearance:none;border:0;cursor:pointer;margin-top:18px;background:var(--teal);color:#fff;border-radius:999px;padding:11px 22px;font:700 15px inherit;font-family:inherit}
+.sol-btn:hover{background:#115e59}
+.sol-btn[aria-expanded="true"]{background:var(--ink)}
+.solution{margin-top:16px;border-top:2px dashed var(--line);padding-top:16px}
+.solution[hidden]{display:none}
+.dia{background:#fbfaff;border:1px solid var(--line);border-radius:18px;padding:10px;overflow-x:auto}
+.dia svg{display:block;width:100%;min-width:760px;height:auto}
+table.explain{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+table.explain th,table.explain td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.explain th{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+table.explain td:first-child{font-weight:700;white-space:nowrap}
+details.notation{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 18px;margin-top:16px}
+details.notation summary{cursor:pointer;font-weight:700}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+.legend div{background:#fbfaff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}
+.legend svg{width:100%;height:auto;display:block}
+.legend b{display:block}
+/* diagram styles */
+.bx{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.bx.iface{fill:#f5f3ff}
+.sep{stroke:var(--ink);stroke-width:1.2}
+.t{text-anchor:middle;font:700 14px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.ts{text-anchor:middle;font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#7c3aed}
+.mem{font:500 11.5px ui-monospace,Consolas,monospace;fill:var(--ink)}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.8}
+.ln.dash{stroke-dasharray:8 6}
+.m{font:700 13.5px "Segoe UI",system-ui,sans-serif;fill:#c2410c}
+.v{font:italic 600 12.5px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+.head{fill:#fff;stroke:var(--ink);stroke-width:1.6}
+.hl{text-anchor:middle;font:700 13px "Segoe UI",system-ui,sans-serif;fill:var(--ink);text-decoration:underline}
+.life{stroke:#8b85b5;stroke-width:1.4;stroke-dasharray:6 5}
+.msg{fill:none;stroke:var(--ink);stroke-width:1.6}
+.msg.dash{stroke-dasharray:7 5}
+.ml{font:600 12.5px "Segoe UI",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fbfaff;stroke-width:4px;stroke-linejoin:round}
+.frame{fill:rgba(124,58,237,.035);stroke:#6d28d9;stroke-width:1.5}
+.flab{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.3}
+.fop{font:800 12.5px "Segoe UI",system-ui,sans-serif;fill:#4c1d95}
+.gd{font:italic 600 12.5px "Segoe UI",system-ui,sans-serif;fill:#9a3412;paint-order:stroke;stroke:#fbfaff;stroke-width:4px;stroke-linejoin:round}
+.fsep{stroke:#6d28d9;stroke-width:1.3;stroke-dasharray:6 5}
+.refbox{fill:#fff;stroke:#6d28d9;stroke-width:1.5}
+.reft{font:700 13px "Segoe UI",system-ui,sans-serif;fill:#4c1d95;text-anchor:middle}
+.xd{stroke:#dc2626;stroke-width:3;stroke-linecap:round}
+.actor{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.brand img{height:36px;width:auto;display:block}
+.author{font-weight:700;font-size:16px;color:#05448a}
+.course{font-size:19px;font-weight:800;color:#05448a;margin-bottom:6px}
+.who{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.level{font-weight:800;font-size:13px;letter-spacing:.06em;color:#fff;background:#05448a;border-radius:8px;padding:3px 10px}
+.t-quiz{background:#fef3c7;color:#92400e}
+ol.quiz-list{margin:10px 0 0;padding-left:22px}
+ol.quiz-list>li{margin:14px 0;padding:10px 12px;border-radius:12px;border:1px solid transparent}
+ol.quiz-list .q{margin:0 0 6px;font-weight:600;font-size:16px}
+.opts label{display:flex;gap:10px;align-items:flex-start;margin:4px 0;cursor:pointer;font-size:15.5px}
+.opts input{width:17px;height:17px;margin-top:3px;accent-color:var(--violet);flex:none}
+ol.quiz-list>li.ok{background:#f0fdf4;border-color:#86efac}
+ol.quiz-list>li.ko{background:#fff1f2;border-color:#fda4af}
+.fb{margin:6px 0 0;font-size:14.5px;color:#374151}
+.fb:empty{display:none}
+.quiz-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.quiz-btn{appearance:none;border:0;cursor:pointer;background:var(--violet);color:#fff;border-radius:999px;padding:11px 22px;font-weight:700;font-size:15px;font-family:inherit}
+.quiz-btn.ghost{background:#fff;color:var(--violet);border:1.5px solid var(--violet)}
+#quizScore{font-weight:700;color:var(--violet)}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
+@media print{
+  body{background:#fff}nav.jump{display:none}
+  section.ex{box-shadow:none;margin:10px 0;padding:16px 18px;border-radius:14px}
+  header.top{box-shadow:none;padding:16px 18px}
+  .wrap{padding:0;max-width:none}
+  body{font-size:12.5px}
+  #quiz,#ex2,#ex4,.part{break-before:page}
+  .part{margin:0 0 6px}.part+section.ex{margin-top:6px}
+  .ex h3{font-size:18px}.ex h4{margin:10px 0 4px}
+  .scenario{font-size:13px;padding:10px 14px}.scenario p{margin-bottom:5px}
+  ul.check label,.rules,details.hint li,.opts label,.ex p{font-size:12.5px}
+  ul.check li{margin:3px 0}
+  ol.quiz-list .q{font-size:13.5px}ol.quiz-list>li{margin:6px 0;padding:4px 8px}
+  .grid2{grid-template-columns:1fr 1fr}
+  .progress,footer{display:none}
+  .scenario,details.hint,ul.check,ol.quiz-list>li,.legend div{break-inside:avoid}
+  .sol-btn,.quiz-bar{display:none!important}.solution{display:none!important}
+  header.top,section.ex{border:1px solid #ddd}
+  ol.quiz-list>li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="dw" viewBox="0 0 26 14" refX="0" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,7 L13,1 L26,7 L13,13 Z" fill="#ffffff" stroke="#1d1640" stroke-width="1.6" stroke-linejoin="round"/></marker>
+    <marker id="db" viewBox="0 0 26 14" refX="0" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,7 L13,1 L26,7 L13,13 Z" fill="#1d1640" stroke="#1d1640" stroke-width="1.6" stroke-linejoin="round"/></marker>
+    <marker id="tw" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#ffffff" stroke="#1d1640" stroke-width="1.6" stroke-linejoin="round"/></marker>
+    <marker id="to" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#1d1640" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="sf" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#1d1640"/></marker>
+    <marker id="ao" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1d1640" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img src="data:image/png;base64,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" alt="Horizon"><span class="who"><span class="level">B2 GLSI</span><span class="author">Dr. Jihed Hammami</span></span></div>
+    <div class="course">Information System Design</div>
+    <div class="kicker">Practical lab</div>
+    <h1>UML Lab: <span>class and sequence diagrams</span></h1>
+    <p>Read each scenario carefully, then draw the diagram it describes. Underline the nouns (they often become classes or objects) and the verbs (they often become relationships, operations or messages). When you have finished, tick the checklist and compare your work with the solution.</p>
+    <div class="meta">
+      <span class="pill">6-question quiz</span><span class="pill">4 exercises</span><span class="pill">About 30 minutes each</span><span class="pill">Paper, draw.io, StarUML or PlantUML</span>
+    </div>
+    <details class="notation">
+      <summary>Notation reminder</summary>
+      <div class="legend" id="legend"></div>
+    </details>
+  </header>
+
+  <nav class="jump" aria-label="Exercises">
+    <a href="#quiz">Quiz</a><a href="#ex1">1 · Weather network</a><a href="#ex2">2 · Fantasy game</a><a href="#ex3">3 · Weather app</a><a href="#ex4">4 · Online match</a>
+  </nav>
+
+  <!-- ===================== QUIZ ===================== -->
+  <section class="ex" id="quiz">
+    <div class="ex-head"><span class="num">Q</span><h3>Warm-up quiz</h3><span class="theme t-quiz">6 questions</span></div>
+    <p>Answer these six questions before you start the exercises. Choose one answer per question.</p>
+    <ol class="quiz-list" id="quizList"></ol>
+    <div class="quiz-bar"><button class="quiz-btn" id="quizCheck">Check my answers</button><button class="quiz-btn ghost" id="quizReset">Try again</button><span id="quizScore" aria-live="polite"></span></div>
+  </section>
+
+  <!-- ===================== PART A ===================== -->
+  <div class="part"><span class="tag">Part A</span><h2>Class diagrams</h2></div>
+
+  <section class="ex" id="ex1">
+    <div class="ex-head"><span class="num">1</span><h3>The weather station network</h3><span class="theme t-weather">Weather</span></div>
+    <h4>Scenario</h4>
+    <div class="scenario">
+      <p>The national weather office runs a network of <b>weather stations</b>. Each station has a code and a location, and it collects measurements every hour.</p>
+      <p>A station is equipped with one or more <b>sensors</b>. A sensor can be unplugged from one station and installed on another one. Every sensor has an identifier and can measure a value, but there is no generic sensor: each one is either a <b>temperature sensor</b> or a <b>rain sensor</b>, and each measures in its own way.</p>
+      <p>Each time a station collects data, it records a <b>reading</b> (a value and a time). Readings belong to their station: if a station is removed from the network, its readings are deleted with it.</p>
+      <p><b>Meteorologists</b> monitor stations. A meteorologist monitors one or more stations, and a station can be monitored by several meteorologists.</p>
+      <p>A <b>forecast service</b> receives a station as a parameter, analyses its data and builds a <b>weather report</b>. It does not keep the station. Weather reports must be exportable (for example, to send to a TV channel), so they follow an <b>Exportable</b> contract that requires an <code>export()</code> operation.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Rules</h4>
+        <ul class="rules">
+          <li>At most <b>10 classes</b> (interfaces included).</li>
+          <li>Give each class only <b>1 or 2 attributes</b> and <b>1 or 2 methods</b>, with visibility and types.</li>
+          <li>Write the multiplicity on every association, aggregation and composition.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your diagram must contain</h4>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>An association with multiplicity at both ends</span></label></li>
+          <li><label><input type="checkbox"><span>An aggregation (white diamond)</span></label></li>
+          <li><label><input type="checkbox"><span>A composition (black diamond)</span></label></li>
+          <li><label><input type="checkbox"><span>An inheritance with an abstract parent</span></label></li>
+          <li><label><input type="checkbox"><span>A realization of an interface</span></label></li>
+          <li><label><input type="checkbox"><span>At least one dependency</span></label></li>
+        </ul>
+        <div class="progress"></div>
+      </div>
+    </div>
+    <details class="hint"><summary>Need a hint?</summary>
+      <ul>
+        <li>Ask "can the part live without the whole?" for sensors and readings. The two answers are different.</li>
+        <li>"There is no generic sensor" means the parent class is <i>abstract</i>.</li>
+        <li>"Receives a station as a parameter … does not keep it" points to the weakest relationship.</li>
+      </ul>
+    </details>
+    <button class="sol-btn" aria-expanded="false" data-sol="sol1">Show the solution</button>
+    <div class="solution" id="sol1" hidden></div>
+  </section>
+
+  <section class="ex" id="ex2">
+    <div class="ex-head"><span class="num">2</span><h3>Dragon Realms, an online fantasy game</h3><span class="theme t-game">Gaming</span></div>
+    <h4>Scenario</h4>
+    <div class="scenario">
+      <p>The online <b>game</b> "Dragon Realms" has a title and is made of <b>levels</b>. Levels are designed for this game only: if the game is deleted, its levels disappear with it.</p>
+      <p><b>Players</b> have a nickname and a level number. Many players play the same game. A player can belong to at most one <b>guild</b>, and a guild recruits many players. When a guild is disbanded, its players keep their accounts.</p>
+      <p>Each player controls between 1 and 3 <b>characters</b>. A character has hit points and can attack, but nobody plays a "plain" character: every character is either a <b>warrior</b> (who has rage) or a <b>mage</b> (who has mana), and each one attacks in its own way.</p>
+      <p>Every character can take damage. This ability is described by a <b>Damageable</b> contract that other game elements (doors, walls) may also follow later.</p>
+      <p>A character can drink a <b>potion</b>. The potion is given to the character only for that action and is not kept.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Rules</h4>
+        <ul class="rules">
+          <li>At most <b>10 classes</b> (interfaces included).</li>
+          <li>Give each class only <b>1 or 2 attributes</b> and <b>1 to 3 methods</b>, with visibility and types.</li>
+          <li>Write the multiplicity on every association, aggregation and composition.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your diagram must contain</h4>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Two associations, each with multiplicity</span></label></li>
+          <li><label><input type="checkbox"><span>An aggregation (white diamond)</span></label></li>
+          <li><label><input type="checkbox"><span>A composition (black diamond)</span></label></li>
+          <li><label><input type="checkbox"><span>An inheritance with an abstract parent and an abstract method</span></label></li>
+          <li><label><input type="checkbox"><span>A realization of an interface</span></label></li>
+          <li><label><input type="checkbox"><span>A dependency</span></label></li>
+        </ul>
+        <div class="progress"></div>
+      </div>
+    </div>
+    <details class="hint"><summary>Need a hint?</summary>
+      <ul>
+        <li>"Between 1 and 3" is written <code>1..3</code>. "At most one" is <code>0..1</code>.</li>
+        <li>Guild and levels are both "wholes", but only one of them destroys its parts.</li>
+        <li>An abstract class can still realize an interface; its children inherit that promise.</li>
+      </ul>
+    </details>
+    <button class="sol-btn" aria-expanded="false" data-sol="sol2">Show the solution</button>
+    <div class="solution" id="sol2" hidden></div>
+  </section>
+
+  <!-- ===================== PART B ===================== -->
+  <div class="part"><span class="tag">Part B</span><h2>Sequence diagrams</h2></div>
+
+  <section class="ex" id="ex3">
+    <div class="ex-head"><span class="num">3</span><h3>Getting the forecast in a weather app</h3><span class="theme t-weather">Weather</span></div>
+    <h4>Scenario</h4>
+    <div class="scenario">
+      <p>A <b>user</b> selects a city in the <b>WeatherApp</b>. The app asks the <b>WeatherService</b> for the forecast of that city and waits for the answer.</p>
+      <p>If the forecast is already in the <b>Cache</b>, the service gets it from the cache. Otherwise, it fetches raw data from the external <b>WeatherAPI</b>, creates a new <b>Forecast</b> object from that data, and stores the forecast in the cache <i>without waiting</i> for the cache to finish.</p>
+      <p>The service returns the forecast to the app. The app then goes through the 7 days, one after the other. For each day, it calls its own <code>drawDay(day)</code> operation and, only if that day's storm risk is above 70%, it sends an alert to the <b>Notifier</b> without waiting for an answer.</p>
+      <p>Finally, the app shows the forecast to the user.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Rules</h4>
+        <ul class="rules">
+          <li>Use one lifeline per object, and an actor for the user.</li>
+          <li>Write each message with its name and parameters, for example <code>getForecast(city)</code>.</li>
+          <li>Put a guard in square brackets on every fragment operand, for example <code>[storm risk &gt; 70%]</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your diagram must contain</h4>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>Synchronous messages and their replies</span></label></li>
+          <li><label><input type="checkbox"><span>An asynchronous message</span></label></li>
+          <li><label><input type="checkbox"><span>A self message</span></label></li>
+          <li><label><input type="checkbox"><span>A create message (the object appears lower down)</span></label></li>
+          <li><label><input type="checkbox"><span>An <code>alt</code> fragment with two operands</span></label></li>
+          <li><label><input type="checkbox"><span>A <code>loop</code> fragment</span></label></li>
+          <li><label><input type="checkbox"><span>An <code>opt</code> fragment</span></label></li>
+          <li><label><input type="checkbox"><span>One fragment nested inside another (<code>opt</code> inside <code>loop</code>)</span></label></li>
+        </ul>
+        <div class="progress"></div>
+      </div>
+    </div>
+    <details class="hint"><summary>Need a hint?</summary>
+      <ul>
+        <li>"If … otherwise …" is <code>alt</code>. "Only if …" with no otherwise is <code>opt</code>.</li>
+        <li>The alert is checked <i>for each day</i>, so its frame goes inside the loop frame.</li>
+        <li>"Without waiting" means an asynchronous message: open arrowhead, no reply.</li>
+        <li>A created object's head box is drawn at the height of the create message, not at the top.</li>
+      </ul>
+    </details>
+    <button class="sol-btn" aria-expanded="false" data-sol="sol3">Show the solution</button>
+    <div class="solution" id="sol3" hidden></div>
+  </section>
+
+  <section class="ex" id="ex4">
+    <div class="ex-head"><span class="num">4</span><h3>Playing an online match</h3><span class="theme t-game">Gaming</span></div>
+    <h4>Scenario</h4>
+    <div class="scenario">
+      <p>First, the <b>player</b> is logged in. This is already described in another diagram called <i>"Log in the player"</i>: reuse it, do not redraw it.</p>
+      <p>The player presses Play in the <b>GameClient</b>. The client asks the <b>MatchServer</b> to find a match. The server creates a new <b>Match</b> object and returns the match id to the client.</p>
+      <p>The match then tells the game client and the <b>RivalClient</b> that the game starts. These two notifications are sent <i>at the same time</i>, without waiting.</p>
+      <p>Then, as long as both players have more than 0 HP: the player attacks, the client sends <code>attack(target)</code> to the match without waiting, and the match applies the damage to itself. If the rival's HP reaches 0, the match tells the rival it is defeated, tells the client it has won, and the fight stops immediately.</p>
+      <p>After the fight, the match updates the score on the <b>Leaderboard</b> and waits for a confirmation. Finally, the server destroys the match.</p>
+    </div>
+    <div class="grid2">
+      <div>
+        <h4>Rules</h4>
+        <ul class="rules">
+          <li>Use one lifeline per object, and an actor for the player.</li>
+          <li>Show where the Match object starts and where it ends.</li>
+          <li>Put a guard on <code>loop</code> and <code>break</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Your diagram must contain</h4>
+        <ul class="check">
+          <li><label><input type="checkbox"><span>A <code>ref</code> fragment (interaction use)</span></label></li>
+          <li><label><input type="checkbox"><span>A <code>par</code> fragment with two operands</span></label></li>
+          <li><label><input type="checkbox"><span>A <code>loop</code> fragment</span></label></li>
+          <li><label><input type="checkbox"><span>A <code>break</code> fragment</span></label></li>
+          <li><label><input type="checkbox"><span>One fragment nested inside another (<code>break</code> inside <code>loop</code>)</span></label></li>
+          <li><label><input type="checkbox"><span>Synchronous, asynchronous, reply and self messages</span></label></li>
+          <li><label><input type="checkbox"><span>A create message and a destroy message with an X</span></label></li>
+        </ul>
+        <div class="progress"></div>
+      </div>
+    </div>
+    <details class="hint"><summary>Need a hint?</summary>
+      <ul>
+        <li>"Reuse another diagram" is a <code>ref</code> box that covers the lifelines involved.</li>
+        <li>"At the same time" is <code>par</code>. "Stops immediately" is <code>break</code>.</li>
+        <li>The fight can stop during any round, so the <code>break</code> frame goes inside the <code>loop</code> frame.</li>
+        <li>After a destroy message, the lifeline ends with a large X.</li>
+      </ul>
+    </details>
+    <button class="sol-btn" aria-expanded="false" data-sol="sol4">Show the solution</button>
+    <div class="solution" id="sol4" hidden></div>
+  </section>
+
+  <footer>UML lab · class and sequence diagrams</footer>
+</div>
+
+<script>
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* ---------- class diagram helpers ---------- */
+const LH = 16;
+function box(x, y, w, o){
+  const label = o.stereo || (o.abstract ? "abstract" : "");
+  const head = label ? 44 : 30, attrs = o.attrs || [], ops = o.ops || [];
+  const aH = Math.max(1, attrs.length) * LH + 10, oH = Math.max(1, ops.length) * LH + 10, h = head + aH + oH;
+  let s = `<rect class="bx${o.stereo ? " iface" : ""}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`;
+  s += `<line class="sep" x1="${x}" x2="${x + w}" y1="${y + head}" y2="${y + head}"/><line class="sep" x1="${x}" x2="${x + w}" y1="${y + head + aH}" y2="${y + head + aH}"/>`;
+  if (label) s += `<text class="ts" x="${x + w / 2}" y="${y + 16}">«${label}»</text>`;
+  s += `<text class="t"${o.abstract ? ' style="font-style:italic"' : ""} x="${x + w / 2}" y="${y + head - 10}">${esc(o.name)}</text>`;
+  attrs.forEach((a, i) => s += `<text class="mem" x="${x + 10}" y="${y + head + 14 + i * LH}">${esc(a)}</text>`);
+  ops.forEach((a, i) => { const it = a.startsWith("/"); s += `<text class="mem"${it ? ' style="font-style:italic"' : ""} x="${x + 10}" y="${y + head + aH + 14 + i * LH}">${esc(it ? a.slice(1) : a)}</text>`; });
+  return { svg: s, x, y, w, h, cx: x + w / 2, r: x + w, b: y + h };
+}
+const hgt = o => ((o.stereo || o.abstract) ? 44 : 30) + Math.max(1, (o.attrs || []).length) * LH + 10 + Math.max(1, (o.ops || []).length) * LH + 10;
+const P = (pts, o = {}) => `<path class="ln${o.dash ? " dash" : ""}" d="M${pts.map(p => p.join(",")).join(" L")}"${o.s ? ` marker-start="url(#${o.s})"` : ""}${o.e ? ` marker-end="url(#${o.e})"` : ""}/>`;
+const T = (x, y, txt, cls = "m", anchor = "start") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${esc(txt)}</text>`;
+const svgWrap = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+
+/*SOL-START*/
+/* Exercise 1 solution: weather network */
+function sol1(){
+  const C = {
+    met: { name: "Meteorologist", attrs: ["- name : String"], ops: ["+ monitor() : void"] },
+    st: { name: "WeatherStation", attrs: ["- code : String", "- location : String"], ops: ["+ collect() : void"] },
+    fs: { name: "ForecastService", ops: ["+ forecast(s : WeatherStation) : WeatherReport"] },
+    rd: { name: "Reading", attrs: ["- value : double", "- time : LocalDateTime"], ops: ["+ getValue() : double"] },
+    se: { name: "Sensor", abstract: true, attrs: ["# id : String"], ops: ["/+ measure() : double"] },
+    wr: { name: "WeatherReport", attrs: ["- text : String"], ops: ["+ export() : String"] },
+    te: { name: "TemperatureSensor", ops: ["+ measure() : double"] },
+    ra: { name: "RainSensor", ops: ["+ measure() : double"] },
+    ex: { name: "Exportable", stereo: "interface", ops: ["+ export() : String"] }
+  };
+  const y0 = 20, y1 = y0 + Math.max(hgt(C.met), hgt(C.st), hgt(C.fs)) + 100;
+  const y2 = y1 + Math.max(hgt(C.rd), hgt(C.se), hgt(C.wr)) + 100;
+  const met = box(20, y0, 220, C.met), st = box(340, y0, 240, C.st), fs = box(660, y0, 340, C.fs);
+  const rd = box(20, y1, 220, C.rd), se = box(340, y1, 240, C.se), wr = box(710, y1, 240, C.wr);
+  const te = box(220, y2, 210, C.te), ra = box(490, y2, 210, C.ra), ex = box(710, y2, 240, C.ex);
+  const H = Math.max(te.b, ra.b, ex.b) + 20, ya = y0 + 48, ym = (st.b + y1) / 2, yj = y2 - 34;
+  let s = [met, st, fs, rd, se, wr, te, ra, ex].map(b => b.svg).join("");
+  // association
+  s += P([[met.r, ya], [st.x, ya]]) + T(met.r + 6, ya - 7, "1..*") + T(st.x - 6, ya - 7, "*", "m", "end") + T((met.r + st.x) / 2, ya + 18, "monitors", "v", "middle");
+  // dependencies
+  s += P([[fs.x, ya], [st.r, ya]], { dash: 1, e: "to" }) + T((fs.x + st.r) / 2, ya - 8, "uses", "v", "middle");
+  s += P([[wr.cx, fs.b], [wr.cx, wr.y]], { dash: 1, e: "to" }) + T(wr.cx + 10, (fs.b + wr.y) / 2 + 4, "creates", "v");
+  // composition
+  s += P([[st.x + 40, st.b], [st.x + 40, ym], [rd.cx, ym], [rd.cx, rd.y]], { s: "db" }) + T(st.x + 48, st.b + 30, "1") + T(rd.cx + 8, rd.y - 8, "*") + T(rd.cx + 8, ym - 8, "records", "v");
+  // aggregation
+  const xa = st.x + 170;
+  s += P([[xa, st.b], [xa, se.y]], { s: "dw" }) + T(xa + 8, st.b + 30, "0..1") + T(xa + 8, se.y - 8, "1..*") + T(xa - 8, ym + 4, "equipped with", "v", "end");
+  // inheritance
+  s += P([[te.cx, te.y], [te.cx, yj], [ra.cx, yj], [ra.cx, ra.y]]) + P([[se.cx, yj], [se.cx, se.b]], { e: "tw" });
+  // realization
+  s += P([[ex.cx, wr.b], [ex.cx, ex.y]], { dash: 1, e: "tw" });
+  return svgWrap(1020, H, s);
+}
+
+/* Exercise 2 solution: fantasy game */
+function sol2(){
+  const C = {
+    gu: { name: "Guild", attrs: ["- name : String"], ops: ["+ recruit(p : Player) : void"] },
+    pl: { name: "Player", attrs: ["- nickname : String", "- level : int"], ops: ["+ join(g : Game) : void"] },
+    ga: { name: "Game", attrs: ["- title : String"], ops: ["+ start() : void"] },
+    lv: { name: "Level", attrs: ["- number : int"], ops: ["+ load() : void"] },
+    po: { name: "Potion", attrs: ["- heal : int"], ops: [] },
+    ch: { name: "Character", abstract: true, attrs: ["# hp : int"], ops: ["/+ attack() : void", "+ drink(p : Potion) : void", "+ takeDamage(n : int) : void"] },
+    da: { name: "Damageable", stereo: "interface", ops: ["+ takeDamage(n : int) : void"] },
+    wa: { name: "Warrior", attrs: ["- rage : int"], ops: ["+ attack() : void"] },
+    ma: { name: "Mage", attrs: ["- mana : int"], ops: ["+ attack() : void"] }
+  };
+  const y0 = 20, y1 = y0 + Math.max(hgt(C.gu), hgt(C.pl), hgt(C.ga), hgt(C.lv)) + 100;
+  const y2 = y1 + Math.max(hgt(C.po), hgt(C.ch), hgt(C.da)) + 100;
+  const X = [20, 340, 660, 980], W = 220;
+  const gu = box(X[0], y0, W, C.gu), pl = box(X[1], y0, W, C.pl), ga = box(X[2], y0, W, C.ga), lv = box(X[3], y0, W, C.lv);
+  const po = box(X[0], y1, W, C.po), ch = box(X[1], y1, W, C.ch), da = box(X[2], y1, 240, C.da);
+  const wa = box(200, y2, 200, C.wa), ma = box(500, y2, 200, C.ma);
+  const H = Math.max(wa.b, ma.b) + 20, ya = y0 + 48, yb = y1 + 62, yj = y2 - 34;
+  let s = [gu, pl, ga, lv, po, ch, da, wa, ma].map(b => b.svg).join("");
+  // aggregation Guild <>— Player
+  s += P([[gu.r, ya], [pl.x, ya]], { s: "dw" }) + T(gu.r + 6, ya + 22, "0..1") + T(pl.x - 6, ya - 7, "*", "m", "end") + T((gu.r + pl.x) / 2 + 4, ya - 10, "recruits", "v", "middle");
+  // association Player — Game
+  s += P([[pl.r, ya], [ga.x, ya]]) + T(pl.r + 6, ya - 7, "*") + T(ga.x - 6, ya - 7, "1", "m", "end") + T((pl.r + ga.x) / 2, ya + 18, "plays", "v", "middle");
+  // composition Game <#>— Level
+  s += P([[ga.r, ya], [lv.x, ya]], { s: "db" }) + T(ga.r + 6, ya + 22, "1") + T(lv.x - 6, ya - 7, "1..*", "m", "end");
+  // association Player — Character
+  s += P([[pl.cx, pl.b], [ch.cx, ch.y]]) + T(pl.cx + 8, pl.b + 18, "1") + T(ch.cx + 8, ch.y - 8, "1..3") + T(pl.cx - 8, (pl.b + ch.y) / 2 + 4, "controls", "v", "end");
+  // dependency Character ┄> Potion
+  s += P([[ch.x, yb], [po.r, yb]], { dash: 1, e: "to" }) + T((ch.x + po.r) / 2, yb - 8, "uses", "v", "middle");
+  // realization Character ┄▷ Damageable
+  s += P([[ch.r, yb], [da.x, yb]], { dash: 1, e: "tw" });
+  // inheritance
+  s += P([[wa.cx, wa.y], [wa.cx, yj], [ma.cx, yj], [ma.cx, ma.y]]) + P([[ch.cx, yj], [ch.cx, ch.b]], { e: "tw" });
+  return svgWrap(1220, H, s);
+}
+
+/* ---------- sequence diagram renderer ---------- */
+function seq(spec){
+  const gap = spec.gap || 160, HW = 64, X0 = 90;
+  const parts = spec.parts.map((p, i) => ({ ...p, x: X0 + i * gap }));
+  const L = Object.fromEntries(parts.map(p => [p.id, p]));
+  const W = X0 * 2 + (parts.length - 1) * gap;
+  let y = 104; const msgs = [], frames = [], stack = [], refs = [];
+  for (const s of spec.steps) {
+    if (s.open) { stack.push({ ...s, y0: y, ops: [], depth: stack.length }); y += 46; continue; }
+    if (s.sep !== undefined) { const f = stack[stack.length - 1]; f.ops.push({ y: y, guard: s.sep }); y += 32; continue; }
+    if (s.close) { const f = stack.pop(); f.y1 = y - 6; frames.push(f); y += 20; continue; }
+    if (s.ref) { refs.push({ ...s, y }); y += 58; continue; }
+    const [a, b, label, type] = s.m, A = L[a], B = L[b];
+    if (type === "self") {
+      msgs.push(`<path class="msg" d="M${A.x},${y} L${A.x + 42},${y} L${A.x + 42},${y + 22} L${A.x + 2},${y + 22}" marker-end="url(#sf)"/>` + T(A.x + 50, y + 15, label, "ml", "start"));
+      y += 48; continue;
+    }
+    let x2 = B.x;
+    if (type === "create") { B.cy = y; x2 = B.x + (B.x > A.x ? -HW : HW); }
+    if (type === "destroy") B.dy = y;
+    const dash = type === "reply" || type === "create", mk = (type === "sync" || type === "destroy") ? "sf" : "ao";
+    msgs.push(`<path class="msg${dash ? " dash" : ""}" d="M${A.x},${y} L${x2},${y}" marker-end="url(#${mk})"/>` + T((A.x + x2) / 2, (type === "create" && label.length * 7 > Math.abs(x2 - A.x) - 10) ? y - 26 : y - 7, label, "ml", "middle"));
+    if (type === "destroy") msgs.push(`<path class="xd" d="M${B.x - 11},${y - 11} L${B.x + 11},${y + 11} M${B.x + 11},${y - 11} L${B.x - 11},${y + 11}"/>`);
+    y += type === "create" ? 54 : 42;
+  }
+  const H = y + 20;
+  let out = "";
+  // frames (background)
+  const fx = f => { const pad = 72 - f.depth * 13; return [Math.min(L[f.from].x, L[f.to].x) - pad, Math.max(L[f.from].x, L[f.to].x) + pad + (f.padR || 0)]; };
+  frames.forEach(f => { const [l, r] = fx(f); out += `<rect class="frame" x="${l}" y="${f.y0}" width="${r - l}" height="${f.y1 - f.y0}" rx="4"/>`; });
+  // lifelines and heads
+  parts.forEach(p => {
+    const top = p.cy !== undefined ? p.cy + 18 : (p.actor ? 80 : 58), bot = p.dy !== undefined ? p.dy : H - 10;
+    out += `<line class="life" x1="${p.x}" x2="${p.x}" y1="${top}" y2="${bot}"/>`;
+  });
+  parts.forEach(p => {
+    if (p.actor) {
+      out += `<g class="actor"><circle cx="${p.x}" cy="20" r="9"/><path d="M${p.x},29 L${p.x},50 M${p.x - 14},37 L${p.x + 14},37 M${p.x},50 L${p.x - 11},64 M${p.x},50 L${p.x + 11},64"/></g>` + `<text class="t" x="${p.x}" y="78">${esc(p.label)}</text>`;
+    } else {
+      const top = p.cy !== undefined ? p.cy - 18 : 22;
+      out += `<rect class="head" x="${p.x - HW}" y="${top}" width="${HW * 2}" height="36" rx="6"/><text class="hl" x="${p.x}" y="${top + 23}">${esc(p.label)}</text>`;
+    }
+  });
+  // fragment labels, guards, separators
+  frames.forEach(f => {
+    const [l, r] = fx(f), lw = f.open.length * 8.5 + 18;
+    out += `<path class="flab" d="M${l},${f.y0} L${l + lw},${f.y0} L${l + lw},${f.y0 + 14} L${l + lw - 8},${f.y0 + 22} L${l},${f.y0 + 22} Z"/>` + T(l + 8, f.y0 + 16, f.open, "fop");
+    if (f.guard) out += T(l + lw + 10, f.y0 + 17, f.guard, "gd");
+    f.ops.forEach(o => { out += `<line class="fsep" x1="${l}" x2="${r}" y1="${o.y - 8}" y2="${o.y - 8}"/>`; if (o.guard) out += T(l + 10, o.y + 10, o.guard, "gd"); });
+  });
+  // refs
+  refs.forEach(f => {
+    const l = L[f.from].x - 60, r = L[f.to].x + 60;
+    out += `<rect class="refbox" x="${l}" y="${f.y}" width="${r - l}" height="38" rx="4"/><path class="flab" d="M${l},${f.y} L${l + 38},${f.y} L${l + 38},${f.y + 12} L${l + 30},${f.y + 20} L${l},${f.y + 20} Z"/>` + T(l + 8, f.y + 15, "ref", "fop") + T((l + r) / 2 + 16, f.y + 25, f.ref, "reft", "middle");
+  });
+  out += msgs.join("");
+  return svgWrap(W, H, out);
+}
+
+/* Exercise 3 solution: weather app */
+const SEQ3 = {
+  gap: 160,
+  parts: [
+    { id: "user", label: "User", actor: true }, { id: "app", label: ":WeatherApp" }, { id: "svc", label: ":WeatherService" },
+    { id: "fc", label: ":Forecast" }, { id: "cache", label: ":Cache" }, { id: "api", label: ":WeatherAPI" }, { id: "nt", label: ":Notifier" }
+  ],
+  steps: [
+    { m: ["user", "app", 'selectCity("Tunis")', "sync"] },
+    { m: ["app", "svc", "getForecast(city)", "sync"] },
+    { open: "alt", guard: "[forecast is in the cache]", from: "svc", to: "api" },
+    { m: ["svc", "cache", "get(city)", "sync"] },
+    { m: ["cache", "svc", "forecast", "reply"] },
+    { sep: "[else]" },
+    { m: ["svc", "api", "fetch(city)", "sync"] },
+    { m: ["api", "svc", "rawData", "reply"] },
+    { m: ["svc", "fc", "«create» Forecast(rawData)", "create"] },
+    { m: ["svc", "cache", "put(city, forecast)", "async"] },
+    { close: true },
+    { m: ["svc", "app", "forecast", "reply"] },
+    { open: "loop", guard: "[for each of the 7 days]", from: "app", to: "nt" },
+    { m: ["app", "app", "drawDay(day)", "self"] },
+    { open: "opt", guard: "[storm risk of the day > 70%]", from: "app", to: "nt" },
+    { m: ["app", "nt", "pushAlert(day)", "async"] },
+    { close: true },
+    { close: true },
+    { m: ["app", "user", "forecast shown", "reply"] }
+  ]
+};
+
+/* Exercise 4 solution: online match */
+const SEQ4 = {
+  gap: 170,
+  parts: [
+    { id: "pl", label: "Player", actor: true }, { id: "cl", label: ":GameClient" }, { id: "sv", label: ":MatchServer" },
+    { id: "mt", label: ":Match" }, { id: "rv", label: ":RivalClient" }, { id: "lb", label: ":Leaderboard" }
+  ],
+  steps: [
+    { ref: "Log in the player", from: "pl", to: "sv" },
+    { m: ["pl", "cl", "play()", "sync"] },
+    { m: ["cl", "sv", "findMatch(playerId)", "sync"] },
+    { m: ["sv", "mt", "«create» Match(p1, p2)", "create"] },
+    { m: ["sv", "cl", "matchId", "reply"] },
+    { open: "par", guard: "", from: "cl", to: "rv" },
+    { m: ["mt", "cl", "start()", "async"] },
+    { sep: "" },
+    { m: ["mt", "rv", "start()", "async"] },
+    { close: true },
+    { open: "loop", guard: "[both players have HP > 0]", from: "pl", to: "rv" },
+    { m: ["pl", "cl", "attack()", "sync"] },
+    { m: ["cl", "mt", "attack(target)", "async"] },
+    { m: ["mt", "mt", "applyDamage(n)", "self"] },
+    { open: "break", guard: "[rival HP = 0]", from: "cl", to: "rv" },
+    { m: ["mt", "rv", "defeated()", "async"] },
+    { m: ["mt", "cl", "victory()", "async"] },
+    { close: true },
+    { close: true },
+    { m: ["mt", "lb", "updateScore(winner, 50)", "sync"] },
+    { m: ["lb", "mt", "ok", "reply"] },
+    { m: ["sv", "mt", "«destroy»", "destroy"] }
+  ]
+};
+
+/* ---------- explanations ---------- */
+const table = rows => `<table class="explain"><thead><tr><th>Element</th><th>Where</th><th>Why</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+const SOL = {
+  sol1: () => `<div class="dia">${sol1()}</div>` + table([
+    ["Association", "Meteorologist <code>1..*</code> — <code>*</code> WeatherStation", "Both know each other. A meteorologist monitors one or more stations; a station has any number of meteorologists."],
+    ["Aggregation ◇", "WeatherStation <code>0..1</code> ◇— <code>1..*</code> Sensor", "A sensor can be unplugged and installed elsewhere, so it lives on without the station."],
+    ["Composition ◆", "WeatherStation <code>1</code> ◆— <code>*</code> Reading", "Readings are deleted with their station: their lifetimes are tied."],
+    ["Inheritance", "TemperatureSensor, RainSensor → Sensor", "Each is a kind of sensor. Sensor is abstract (italic, «abstract») and <i>measure()</i> is abstract."],
+    ["Realization", "WeatherReport ┄▷ «interface» Exportable", "The report keeps the Exportable contract by providing <code>export()</code>."],
+    ["Dependency", "ForecastService ┄> WeatherStation, WeatherReport", "The station is only a parameter and the report only a return value: no field is kept."]
+  ]) + `<p class="progress">9 classes in total, under the limit of 10.</p>`,
+  sol2: () => `<div class="dia">${sol2()}</div>` + table([
+    ["Association", "Player <code>*</code> — <code>1</code> Game<br>Player <code>1</code> — <code>1..3</code> Character", "Players play one game, and each controls between 1 and 3 characters."],
+    ["Aggregation ◇", "Guild <code>0..1</code> ◇— <code>*</code> Player", "Players keep their accounts when the guild is disbanded."],
+    ["Composition ◆", "Game <code>1</code> ◆— <code>1..*</code> Level", "Levels are built for this game only and disappear with it."],
+    ["Inheritance", "Warrior, Mage → Character", "Character is abstract and <i>attack()</i> is abstract: each child attacks in its own way."],
+    ["Realization", "Character ┄▷ «interface» Damageable", "Characters keep the contract by providing <code>takeDamage(n)</code>. Doors could realize it later."],
+    ["Dependency", "Character ┄> Potion", "The potion is only a parameter of <code>drink(p)</code> and is not stored."]
+  ]) + `<p class="progress">9 classes in total, under the limit of 10.</p>`,
+  sol3: () => `<div class="dia">${seq(SEQ3)}</div>` + table([
+    ["alt", "Around the cache lookup", "Two exclusive cases: the forecast is in the cache, or it is not (<code>[else]</code>)."],
+    ["loop", "Around <code>drawDay(day)</code> and the <code>opt</code>", "The same steps repeat for each of the 7 days."],
+    ["opt (nested)", "Inside the loop, around <code>pushAlert</code>", "Checked once per day, so it sits inside the loop. It happens only if that day's storm risk is above 70%; there is no \"otherwise\"."],
+    ["Synchronous", "<code>getForecast</code>, <code>get</code>, <code>fetch</code>", "Filled arrowhead: the caller waits for the answer."],
+    ["Reply", "<code>forecast</code>, <code>rawData</code>", "Dashed line with an open arrowhead, back to the caller."],
+    ["Asynchronous", "<code>put</code>, <code>pushAlert(day)</code>", "Open arrowhead and no reply: the sender does not wait."],
+    ["Self", "<code>drawDay(day)</code>", "The app calls one of its own operations."],
+    ["Create", "<code>«create» Forecast(rawData)</code>", "Dashed arrow to the head box; the Forecast lifeline starts there."]
+  ]),
+  sol4: () => `<div class="dia">${seq(SEQ4)}</div>` + table([
+    ["ref", "\"Log in the player\"", "Reuses an existing diagram instead of redrawing it."],
+    ["par", "Around the two <code>start()</code> messages", "Both clients are notified at the same time; a dashed line separates the operands."],
+    ["loop", "Around the fight", "Repeats while both players have HP above 0."],
+    ["break (nested)", "Inside the loop", "When the rival's HP reaches 0, these messages run and the loop stops at once."],
+    ["Synchronous + reply", "<code>updateScore</code> / <code>ok</code>", "The match waits for the leaderboard to confirm."],
+    ["Asynchronous", "<code>start()</code>, <code>attack(target)</code>, <code>defeated()</code>, <code>victory()</code>", "Sent without waiting for an answer."],
+    ["Self", "<code>applyDamage(n)</code>", "The match works on its own data."],
+    ["Create / destroy", "<code>«create» Match</code>, <code>«destroy»</code>", "The Match lifeline starts at the create message and ends with an X."]
+  ])
+};
+
+/* ---------- interactions ---------- */
+document.querySelectorAll(".sol-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const box = document.getElementById(btn.dataset.sol);
+    if (!box.innerHTML) box.innerHTML = SOL[btn.dataset.sol]();
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+    btn.textContent = box.hidden ? "Show the solution" : "Hide the solution";
+  });
+});
+/*SOL-END*/
+document.querySelectorAll("section.ex").forEach(sec => {
+  const boxes = sec.querySelectorAll(".check input"), out = sec.querySelector(".progress");
+  if (!out || !boxes.length) return;
+  const upd = () => { const n = [...boxes].filter(b => b.checked).length; out.innerHTML = `<b>${n} / ${boxes.length}</b> checked${n === boxes.length ? " · ready to compare with the solution" : ""}`; };
+  boxes.forEach(b => b.addEventListener("change", upd)); upd();
+});
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+  ["In a class diagram, what does a black (filled) diamond mean?",
+   ["Aggregation: the parts can live without the whole", "Composition: the parts are destroyed with the whole", "Inheritance: one class is a kind of the other", "Dependency: one class uses the other for a moment"], 1,
+   "The black diamond, on the whole's side, is composition: the lifetimes are tied."],
+  ["A Chef class receives a Knife only as a method parameter and does not store it. Which relationship is this?",
+   ["Association", "Aggregation", "Realization", "Dependency"], 3,
+   "A parameter that is not kept as a field is a dependency: dashed line, open arrow."],
+  ["What does the multiplicity 1..* mean?",
+   ["Exactly one", "Zero or more", "At least one", "At most one"], 2,
+   "1..* means one or more. Zero or more is written *, and at most one is 0..1."],
+  ["How is a realization (a class implementing an interface) drawn?",
+   ["A dashed line with a hollow triangle pointing at the interface", "A solid line with a hollow triangle pointing at the interface", "A solid line with a black diamond on the class", "A dashed line with an open arrow pointing at the interface"], 0,
+   "Realization is dashed with a hollow triangle. The solid version is inheritance."],
+  ["In a sequence diagram, which message is sent without waiting for an answer?",
+   ["A synchronous message (filled arrowhead)", "An asynchronous message (open arrowhead)", "A reply message (dashed line)", "A create message"], 1,
+   "An asynchronous message has an open arrowhead and no reply: the sender carries on."],
+  ["Which fragment do you use when some messages happen only if a condition is true, with no \"otherwise\"?",
+   ["alt", "loop", "opt", "par"], 2,
+   "opt has a single operand with a guard. alt is used when there is an \"otherwise\"."]
+];
+const quizList = document.getElementById("quizList");
+quizList.innerHTML = QUIZ.map(([q, opts], i) => `<li><p class="q">${esc(q)}</p><div class="opts" role="radiogroup">${opts.map((o, j) =>
+  `<label><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(97 + j)}) ${esc(o)}</span></label>`).join("")}</div><p class="fb"></p></li>`).join("");
+document.getElementById("quizCheck").addEventListener("click", () => {
+  let score = 0;
+  [...quizList.children].forEach((li, i) => {
+    const pick = li.querySelector("input:checked"), ok = pick && +pick.value === QUIZ[i][2];
+    if (ok) score++;
+    li.classList.toggle("ok", !!ok); li.classList.toggle("ko", !ok);
+    li.querySelector(".fb").textContent = (ok ? "Correct. " : pick ? "Not quite. " : "No answer. ") + QUIZ[i][3];
+  });
+  document.getElementById("quizScore").textContent = `Score: ${score} / ${QUIZ.length}`;
+});
+document.getElementById("quizReset").addEventListener("click", () => {
+  [...quizList.children].forEach(li => { li.classList.remove("ok", "ko"); li.querySelector(".fb").textContent = ""; li.querySelectorAll("input").forEach(x => x.checked = false); });
+  document.getElementById("quizScore").textContent = "";
+});
+
+/* ---------- notation reminder ---------- */
+const LEG = [
+  ["Association", P([[50, 20], [230, 20]]), "Objects know each other"],
+  ["Aggregation", P([[50, 20], [230, 20]], { s: "dw" }), "Whole ◇ with parts that live on"],
+  ["Composition", P([[50, 20], [230, 20]], { s: "db" }), "Whole ◆ that owns its parts"],
+  ["Inheritance", P([[50, 20], [230, 20]], { e: "tw" }), "Child → parent (is a)"],
+  ["Realization", P([[50, 20], [230, 20]], { dash: 1, e: "tw" }), "Class ┄▷ interface"],
+  ["Dependency", P([[50, 20], [230, 20]], { dash: 1, e: "to" }), "Uses for a moment"],
+  ["Synchronous message", `<path class="msg" d="M20,20 L260,20" marker-end="url(#sf)"/>`, "Sender waits"],
+  ["Asynchronous message", `<path class="msg" d="M20,20 L260,20" marker-end="url(#ao)"/>`, "Sender does not wait"],
+  ["Reply / create", `<path class="msg dash" d="M20,20 L260,20" marker-end="url(#ao)"/>`, "Return value, or «create»"]
+];
+document.getElementById("legend").innerHTML = LEG.map(([n, svg, d], i) => {
+  const ends = i < 6 ? `<rect class="bx" x="2" y="8" width="48" height="24" rx="4"/><rect class="bx" x="230" y="8" width="48" height="24" rx="4"/>` : "";
+  return `<div><b>${n}</b><svg viewBox="0 0 280 40" aria-hidden="true">${ends}${svg}</svg><span>${d}</span></div>`;
+}).join("");
+</script>
+</body>
+</html>
