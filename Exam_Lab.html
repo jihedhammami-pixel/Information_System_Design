@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UML Lab: Class and Sequence Diagrams</title>
+<title>UML Lab: Class and Sequence Diagrams (teacher version)</title>
 <style>
 :root{--ink:#1d1640;--muted:#5b5680;--line:#e4e0f5;--teal:#0f766e;--orange:#ea580c;--violet:#6d28d9}
 *{box-sizing:border-box}
@@ -211,7 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
         <li>"Receives a station as a parameter … does not keep it" points to the weakest relationship.</li>
       </ul>
     </details>
-    <button class="sol-btn" aria-expanded="false" data-sol="sol1">Show the solution</button>
+      <button class="sol-btn" aria-expanded="false" data-sol="sol1">Show the solution</button>
     <div class="solution" id="sol1" hidden></div>
   </section>
 
@@ -254,7 +254,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
         <li>An abstract class can still realize an interface; its children inherit that promise.</li>
       </ul>
     </details>
-    <button class="sol-btn" aria-expanded="false" data-sol="sol2">Show the solution</button>
+      <button class="sol-btn" aria-expanded="false" data-sol="sol2">Show the solution</button>
     <div class="solution" id="sol2" hidden></div>
   </section>
 
@@ -302,7 +302,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
         <li>A created object's head box is drawn at the height of the create message, not at the top.</li>
       </ul>
     </details>
-    <button class="sol-btn" aria-expanded="false" data-sol="sol3">Show the solution</button>
+      <button class="sol-btn" aria-expanded="false" data-sol="sol3">Show the solution</button>
     <div class="solution" id="sol3" hidden></div>
   </section>
 
@@ -347,9 +347,14 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:30px}
         <li>After a destroy message, the lifeline ends with a large X.</li>
       </ul>
     </details>
-    <button class="sol-btn" aria-expanded="false" data-sol="sol4">Show the solution</button>
+      <button class="sol-btn" aria-expanded="false" data-sol="sol4">Show the solution</button>
     <div class="solution" id="sol4" hidden></div>
   </section>
+
+  <div id="note" style="margin:18px 0;padding:12px 16px;border-left:4px solid #a78bfa;background:#fbfaff;border-radius:10px;font-size:14.5px;color:#374151">
+    <b>Note.</b> Replies are optional for synchronous calls that return nothing (<code>void</code>); they're shown only when a value comes back.
+    <br><i>Example:</i> <code>:WeatherApp → :Logger : log("started")</code> calls <code>void log(String msg)</code>, so no reply arrow is needed. But <code>getForecast(city)</code> returns a <code>Forecast</code>, so its reply <code>forecast</code> is drawn.
+  </div>
 
   <footer>UML lab · class and sequence diagrams</footer>
 </div>
@@ -376,7 +381,7 @@ const P = (pts, o = {}) => `<path class="ln${o.dash ? " dash" : ""}" d="M${pts.m
 const T = (x, y, txt, cls = "m", anchor = "start") => `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${esc(txt)}</text>`;
 const svgWrap = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
 
-/*SOL-START*/
+
 /* Exercise 1 solution: weather network */
 function sol1(){
   const C = {
@@ -554,6 +559,7 @@ const SEQ4 = {
     { m: ["cl", "sv", "findMatch(playerId)", "sync"] },
     { m: ["sv", "mt", "«create» Match(p1, p2)", "create"] },
     { m: ["sv", "cl", "matchId", "reply"] },
+    { m: ["cl", "pl", "matchFound", "reply"] },
     { open: "par", guard: "", from: "cl", to: "rv" },
     { m: ["mt", "cl", "start()", "async"] },
     { sep: "" },
@@ -562,6 +568,7 @@ const SEQ4 = {
     { open: "loop", guard: "[both players have HP > 0]", from: "pl", to: "rv" },
     { m: ["pl", "cl", "attack()", "sync"] },
     { m: ["cl", "mt", "attack(target)", "async"] },
+    { m: ["cl", "pl", "attackSent", "reply"] },
     { m: ["mt", "mt", "applyDamage(n)", "self"] },
     { open: "break", guard: "[rival HP = 0]", from: "cl", to: "rv" },
     { m: ["mt", "rv", "defeated()", "async"] },
@@ -611,6 +618,7 @@ const SOL = {
     ["Synchronous + reply", "<code>updateScore</code> / <code>ok</code>", "The match waits for the leaderboard to confirm."],
     ["Asynchronous", "<code>start()</code>, <code>attack(target)</code>, <code>defeated()</code>, <code>victory()</code>", "Sent without waiting for an answer."],
     ["Self", "<code>applyDamage(n)</code>", "The match works on its own data."],
+    ["Reply", "<code>matchFound</code>, <code>matchId</code>, <code>attackSent</code>, <code>ok</code>", "Each synchronous call here gives something back, so each one has a dashed reply arrow to its caller."],
     ["Create / destroy", "<code>«create» Match</code>, <code>«destroy»</code>", "The Match lifeline starts at the create message and ends with an X."]
   ])
 };
@@ -625,7 +633,6 @@ document.querySelectorAll(".sol-btn").forEach(btn => {
     btn.textContent = box.hidden ? "Show the solution" : "Hide the solution";
   });
 });
-/*SOL-END*/
 document.querySelectorAll("section.ex").forEach(sec => {
   const boxes = sec.querySelectorAll(".check input"), out = sec.querySelector(".progress");
   if (!out || !boxes.length) return;
