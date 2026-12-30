@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UML Class Diagrams, Step by Step</title>
+<title>Information System Design · UML Class Diagrams · Dr. Jihed Hammami</title>
+<meta name="author" content="Dr. Jihed Hammami">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400;600&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -99,6 +100,11 @@ body.nav-open #scrim{opacity:1;pointer-events:auto}
 .road a{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:transform .25s,background .25s}
 .road a:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
 .road a.done{border-color:var(--lime)}
+
+.course{display:inline-block;margin:0 0 22px;padding:12px 20px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid var(--edge);border-left:4px solid var(--amber)}
+.course b{display:block;font-family:var(--font-d);font-size:24px;line-height:1.2}
+.course span{font-size:16px;color:var(--muted)}
+.course strong{color:var(--ink)}
 
 /* ---------- windows ---------- */
 .win{position:relative;max-width:1100px;margin:0 auto 70px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--edge);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:0 40px 90px -40px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.18);overflow:hidden;scroll-margin-top:24px}
@@ -464,7 +470,7 @@ body.nav-open #fxToggle{opacity:0;pointer-events:none}
 @keyframes charge{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
 
 @media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:90px}
+  .hero{grid-template-columns:1fr;padding-top:140px}
   .hero-3d{height:360px}
   .factory,.anat,.builder,.access,.badge-zone{grid-template-columns:1fr}
   .rooms{grid-template-columns:1fr}
@@ -512,6 +518,7 @@ body.nav-open #fxToggle{opacity:0;pointer-events:none}
 
 <header class="hero" id="top">
   <div class="hero-copy">
+    <div class="course"><b>Information System Design</b><span>Teacher: <strong>Dr. Jihed Hammami</strong></span></div>
     <p class="eyebrow"><span class="dot"></span>Chapter · Structural modeling</p>
     <h1>Learn <span class="grad">UML class diagrams</span> one window at a time</h1>
     <p class="lead">Start from zero. Each window teaches one idea, lets you play with a simulation and an everyday analogy, then checks your understanding with a short quiz. The exercises at the end grow from warm-up to a real design task.</p>
